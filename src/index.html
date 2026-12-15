@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud &amp; Ops Lab | Ouassassi Playground</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Cloud, Architecture &amp; Ops Lab</h1>
+      <p class="sub">Live VPS telemetry, edge isolation &amp; RAM budget simulator</p>
+    </div>
+    <nav class="nav">
+      <a href="https://lab.ouassassi.com">Hub</a>
+      <a href="https://fin.lab.ouassassi.com">Finance</a>
+      <a href="https://ai.lab.ouassassi.com">AI Lab</a>
+      <a href="https://api.lab.ouassassi.com/docs" target="_blank">API Docs</a>
+      <a href="https://github.com/ahmedouassassi/cloud-lab" target="_blank">GitHub</a>
+    </nav>
+  </header>
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h2 style="margin:0">1. Live VPS &amp; Container Telemetry</h2>
+      <div>
+        <span id="statusBadge" class="badge ok">Checking...</span>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="v" id="mLoad">-</div><div class="k">Load (1m / 5m)</div></div>
+      <div class="metric"><div class="v" id="mCap">256 MB</div><div class="k">API Mem Cap</div></div>
+      <div class="metric"><div class="v" id="mUptime">-</div><div class="k">API Uptime</div></div>
+      <div class="metric"><div class="v" id="mRuntime">-</div><div class="k">Runtime / Arch</div></div>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="card">
+      <h2>2. Service Topology (Click Layer)</h2>
+      <div id="nodeList"></div>
+      <p id="nodeDetail" style="font-size:.86rem;color:var(--muted);margin:10px 0 0"></p>
+    </section>
+    <section class="card">
+      <h2>3. 3.8 GiB VPS RAM Budget Simulator</h2>
+      <label style="font-size:.82rem;color:var(--muted)">Simulated Microservice Containers (256 MB cap each): <strong id="cCount">1</strong></label>
+      <input id="cSlider" type="range" min="1" max="8" value="1" />
+      <div class="bar"><div id="ramFill" class="fill" style="width:35%"></div></div>
+      <p id="ramSummary" style="font-size:.85rem;margin:6px 0 0"></p>
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
