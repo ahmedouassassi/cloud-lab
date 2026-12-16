@@ -11,7 +11,7 @@
   <header>
     <div>
       <h1>Cloud, Architecture &amp; Ops Lab</h1>
-      <p class="sub">Live VPS telemetry, edge isolation &amp; RAM budget simulator</p>
+      <p class="sub">Interactive service topology, live VPS telemetry &amp; RAM budget</p>
     </div>
     <nav class="nav">
       <a href="https://lab.ouassassi.com">Hub</a>
@@ -22,32 +22,39 @@
     </nav>
   </header>
   <section class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
       <h2 style="margin:0">1. Live VPS &amp; Container Telemetry</h2>
-      <div>
-        <span id="statusBadge" class="badge ok">Checking...</span>
-        <button id="refreshBtn" type="button">Refresh</button>
-      </div>
+      <div><span id="statusBadge" class="badge ok">Checking...</span><button id="refreshBtn" type="button">Refresh</button></div>
     </div>
     <div class="metrics">
       <div class="metric"><div class="v" id="mLoad">-</div><div class="k">Load (1m / 5m)</div></div>
-      <div class="metric"><div class="v" id="mCap">256 MB</div><div class="k">API Mem Cap</div></div>
-      <div class="metric"><div class="v" id="mUptime">-</div><div class="k">API Uptime</div></div>
+      <div class="metric"><div class="v" id="mCap">256 MB</div><div class="k">Docker Mem Cap</div></div>
+      <div class="metric"><div class="v" id="mUptime">-</div><div class="k">Container Uptime</div></div>
       <div class="metric"><div class="v" id="mRuntime">-</div><div class="k">Runtime / Arch</div></div>
     </div>
   </section>
   <div class="grid">
     <section class="card">
-      <h2>2. Service Topology (Click Layer)</h2>
-      <div id="nodeList"></div>
-      <p id="nodeDetail" style="font-size:.86rem;color:var(--muted);margin:10px 0 0"></p>
+      <h2>2. Interactive Request Flow (Click Node)</h2>
+      <div class="svg-box">
+        <svg viewBox="0 0 520 210" width="100%" style="display:block">
+          <line class="flow" x1="120" y1="105" x2="210" y2="50" stroke="#38bdf8" stroke-width="2"/>
+          <line class="flow" x1="120" y1="105" x2="210" y2="105" stroke="#10b981" stroke-width="2"/>
+          <line class="flow" x1="120" y1="105" x2="210" y2="165" stroke="#94a3b8" stroke-width="2"/>
+          <g class="svg-node" data-i="0"><rect x="10" y="75" width="110" height="60" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/><text x="65" y="101" fill="#f1f5f9" font-size="11" font-weight="700" text-anchor="middle">Nginx Edge</text><text x="65" y="117" fill="#94a3b8" font-size="9" text-anchor="middle">TLS 443 SAN</text></g>
+          <g class="svg-node" data-i="1"><rect x="210" y="22" width="145" height="50" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/><text x="282" y="44" fill="#f1f5f9" font-size="11" font-weight="700" text-anchor="middle">Static Labs (4x)</text><text x="282" y="59" fill="#94a3b8" font-size="9" text-anchor="middle">0 MB Backend RAM</text></g>
+          <g class="svg-node" data-i="2"><rect x="210" y="80" width="145" height="50" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/><text x="282" y="102" fill="#f1f5f9" font-size="11" font-weight="700" text-anchor="middle">FastAPI Docker</text><text x="282" y="117" fill="#6ee7b7" font-size="9" text-anchor="middle">127.0.0.1:8001 · 256M</text></g>
+          <g class="svg-node" data-i="3"><rect x="210" y="138" width="145" height="50" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/><text x="282" y="160" fill="#f1f5f9" font-size="11" font-weight="700" text-anchor="middle">Legacy PHP 8.3</text><text x="282" y="175" fill="#94a3b8" font-size="9" text-anchor="middle">baby.ouassassi.com</text></g>
+        </svg>
+      </div>
+      <div id="nodeDetail" class="detail"></div>
     </section>
     <section class="card">
       <h2>3. 3.8 GiB VPS RAM Budget Simulator</h2>
-      <label style="font-size:.82rem;color:var(--muted)">Simulated Microservice Containers (256 MB cap each): <strong id="cCount">1</strong></label>
+      <label style="font-size:.84rem;color:var(--muted)">Simulated Microservice Containers (256 MB cap each): <strong id="cCount" style="color:var(--text)">1</strong></label>
       <input id="cSlider" type="range" min="1" max="8" value="1" />
-      <div class="bar"><div id="ramFill" class="fill" style="width:35%"></div></div>
-      <p id="ramSummary" style="font-size:.85rem;margin:6px 0 0"></p>
+      <div class="bar"><div id="osSeg" class="seg-os" style="width:28%"></div><div id="ramFill" class="seg-api" style="width:7%"></div></div>
+      <p id="ramSummary" style="font-size:.85rem;color:var(--muted);margin:6px 0 0"></p>
     </section>
   </div>
 </div>

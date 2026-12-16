@@ -1,8 +1,8 @@
 const NODES = [
-  { name: "Nginx TLS Edge (80 / 443)", tech: "Let's Encrypt SAN + Reverse Proxy", info: "Terminates HTTPS for all 5 lab subdomains and routes /v1 traffic to localhost:8001." },
-  { name: "Static Frontends (lab, fin, ai, cloud)", tech: "Zero-RAM HTML/CSS/JS", info: "Served directly from /var/www/*.lab.ouassassi.com via Nginx without backend processes." },
-  { name: "FastAPI Container (api.lab)", tech: "Docker 256 MB cap · 127.0.0.1:8001", info: "Unprivileged Python 3.12 container (~32 MB RSS) providing health, telemetry, CAGR, and token endpoints." },
-  { name: "Legacy Isolation (baby.ouassassi.com)", tech: "PHP 8.3 FPM + Nginx", info: "Kept untouched alongside the playground with backups stored under /root/backup_baby/." }
+  "Nginx TLS Edge (80/443): Terminates HTTPS via Let's Encrypt SAN certificate and proxies /v1 requests to localhost:8001.",
+  "Static Labs (lab, fin, ai, cloud): Pure HTML/CSS/JS served directly from /var/www/*.lab.ouassassi.com with 0 MB backend RAM.",
+  "FastAPI Docker Container (api.lab): Unprivileged Python 3.12 runtime capped at 256 MB (~32 MB RSS) serving telemetry and stats.",
+  "Legacy PHP 8.3 Isolation (baby.ouassassi.com): Kept completely untouched alongside the lab stack with backups in /root/backup_baby/."
 ];
 const $ = (id) => document.getElementById(id);
 async function fetchTelemetry() {
@@ -20,21 +20,19 @@ async function fetchTelemetry() {
     $("statusBadge").className = "badge err";
   }
 }
-function renderNodes(idx = 0) {
-  $("nodeList").innerHTML = NODES.map((n, i) => `<div class="node ${i===idx?'active':''}" data-i="${i}"><strong>${n.name}</strong><span>${n.tech}</span></div>`).join("");
-  $("nodeDetail").textContent = NODES[idx].info;
-  document.querySelectorAll(".node").forEach(el => el.onclick = () => renderNodes(+el.dataset.i));
+function selectNode(idx = 0) {
+  $("nodeDetail").textContent = NODES[idx];
+  document.querySelectorAll(".svg-node rect").forEach((r, i) => r.setAttribute("fill", i === idx ? "#16253b" : "#0f172a"));
 }
 function updateRam() {
   const n = +$("cSlider").value;
   $("cCount").textContent = n;
-  const used = 1100 + n * 256;
-  const pct = Math.min(100, Math.round((used / 3890) * 100));
-  $("ramFill").style.width = pct + "%";
-  $("ramSummary").textContent = `Base OS/Nginx (~1.1 GB) + ${n}x 256 MB cap = ${(used/1024).toFixed(2)} GiB / 3.80 GiB (${pct}% ceiling)`;
+  const apiMb = n * 256;
+  const totalMb = 1100 + apiMb;
+  $("ramFill").style.width = Math.min(72, Math.round((apiMb / 3890) * 100)) + "%";
+  $("ramSummary").textContent = `Base OS/Nginx (~1.10 GiB) + ${n}x 256 MB cap = ${(totalMb / 1024).toFixed(2)} GiB / 3.80 GiB`;
 }
+document.querySelectorAll(".svg-node").forEach(el => el.onclick = () => selectNode(+el.dataset.i));
 $("refreshBtn").onclick = fetchTelemetry;
 $("cSlider").oninput = updateRam;
-renderNodes(0);
-updateRam();
-fetchTelemetry();
+selectNode(2); updateRam(); fetchTelemetry();
